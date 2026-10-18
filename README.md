@@ -83,6 +83,10 @@ winget install -e --id SoftFever.OrcaSlicer
 winget upgrade --all
 ```
 
+#### Windows Utils
+[Winhance](https://winhance.net)
+[Kudu](https://usekudu.com)
+
 ### WSL
 
 On Windows
