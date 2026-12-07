@@ -22,17 +22,22 @@ npm update -g
 
 ```
 parse_git_current_branch() {
-    git branch 2>/dev/null | sed -e '/^[^*]' -e 's/* \(.*\)/(\1)'
+    git branch 2>/dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
 }
 
 parse_git_default_branch() {
-    if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-git remote show origin |
-grep 'HEAD branch' | 
-sed -n 's/^ *HEAD branch: *\(.*\)$/(\1)/p'
+    if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+        git remote show origin |
+            grep 'HEAD branch' |
+            sed -n 's/^ *HEAD branch: *\(.*\)$/(\1)/p'
+    fi
 }
 
-PS1="[ADM] \[\e[32m\]\w \[\e[38;5;250m\]\[\e[38;5;245m\]\$(parse_git_default_branch)\[\e[38;5;250m\] \$()parse_git_current_branch)\[\e\00m\]\n->"
+PS1="[ADM] "
+PS1+="\[\e[32m\]\w "                                  # green working directory
+PS1+="\[\e[38;5;245m\]\$(parse_git_default_branch) "  # grey default branch
+PS1+="\[\e[38;5;250m\]\$(parse_git_current_branch)"   # light grey current branch
+PS1+="\[\e[0m\]\n-> "                                 # reset colour, newline, prompt
 ```
 
 ## Windows Software
