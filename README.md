@@ -22,15 +22,13 @@ npm update -g
 
 ```
 parse_git_current_branch() {
-    git branch 2>/dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
+    git branch 2>/dev/null | sed -n 's/^\* (*\([^)]*\))*$/(\1)/p'
 }
 
 parse_git_default_branch() {
-    if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-        git remote show origin |
-            grep 'HEAD branch' |
-            sed -n 's/^ *HEAD branch: *\(.*\)$/(\1)/p'
-    fi
+    local b
+    b=$(git symbolic-ref --short refs/remotes/origin/HEAD 2>/dev/null)
+    [ -n "$b" ] && echo "(${b#origin/})"
 }
 
 PS1="[ADM] "
